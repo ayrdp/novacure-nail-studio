@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novacure Nail Studio · Manicura rusa en Arenys de Mar</title>
+<meta name="description" content="Manicura rusa, pedicura, cejas y pestañas en Arenys de Mar. Material esterilizado delante de ti, 5,0 en Booksy. Pide cita por WhatsApp.">
+<meta property="og:title" content="Novacure Nail Studio · Manicura rusa en Arenys de Mar">
+<meta property="og:description" content="Manicura rusa, pedicura, cejas y pestañas. Pide cita por WhatsApp.">
+<meta property="og:image" content="https://ayrdp.github.io/novacure-nail-studio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ayrdp.github.io/novacure-nail-studio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ayrdp.github.io/novacure-nail-studio/og.jpg">
+<link rel="canonical" href="https://ayrdp.github.io/novacure-nail-studio/">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stone:#f3eee8; --taupe:#c8b8a9; --ink:#1d1916; --ink2:#554c45; --line:#d9d0c7; --rule:rgba(29,25,22,.18); --white:#fffdfb;
+  --fs-xs:13px; --fs-s:15px; --fs-m:19px; --fs-ml:clamp(24px,2.4vw,34px); --fs-l:clamp(28px,3.4vw,46px); --fs-xl:clamp(44px,5.6vw,80px);
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:clamp(64px,7vw,96px);
+  --pad:clamp(20px,4.4vw,64px); --bar:64px;
+  --ease:cubic-bezier(.4,0,.2,1); --t:.2s; --t-mid:.5s; --t-slow:1.2s; --stagger:80ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"General Sans",system-ui,sans-serif;font-size:var(--fs-s);line-height:1.5;color:var(--ink);background:var(--stone);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.up{font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.big{font-size:var(--fs-xl);line-height:1;font-weight:500;text-transform:uppercase;letter-spacing:-.01em}
+h2.big{text-transform:none;letter-spacing:-.03em;line-height:.98}
+.small{font-size:var(--fs-xs)}
+.muted{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-size:var(--fs-xs);line-height:1;font-weight:500;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:var(--s3) var(--s4);background:var(--ink);color:var(--white);border:1px solid var(--ink);transition:background var(--t) var(--ease),color var(--t) var(--ease)}
+@media (hover:hover){.btn:hover{background:transparent;color:var(--ink)}}
+.btn:active{background:var(--ink2);border-color:var(--ink2);color:var(--white)}
+.link{font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity var(--t) var(--ease)}
+.link:hover{opacity:.55}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:20;background:var(--stone);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding:0 var(--pad)}
+.brand{display:flex;align-items:center;gap:var(--s3);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:50%}
+.brand span{font-size:var(--fs-s);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+nav ul{display:flex;gap:var(--s5);list-style:none}
+nav a{font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;text-decoration:none;letter-spacing:.02em;transition:opacity var(--t) var(--ease)}
+nav a:hover{opacity:.55}
+.bar .btn{padding:var(--s3)}
+
+.hero{display:grid;grid-template-columns:7fr 5fr;min-height:calc(100svh - var(--bar));border-bottom:1px solid var(--line)}
+.hero-img{overflow:hidden;background:var(--taupe)}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.06);filter:blur(10px);transition:transform var(--t-slow) var(--ease),filter var(--t-slow) var(--ease)}
+.loaded .hero-img img{transform:scale(1);filter:none}
+.hero-txt{display:flex;flex-direction:column;justify-content:flex-end;align-self:end;padding:var(--s6) var(--pad) var(--s4)}
+.hero h1{margin-bottom:var(--s4)}
+.hero .lead{max-width:28em;font-size:var(--fs-m);margin-bottom:var(--s5)}
+.hero .proof{display:flex;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--line);font-size:var(--fs-xs)}
+.hero .proof b{font-weight:500}
+
+section{padding:var(--s7) var(--pad)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s5);margin-bottom:var(--s5);flex-wrap:wrap}
+.head p{max-width:30em}
+
+.tabs{display:flex;border-bottom:1px solid var(--ink)}
+.tabs button{font:inherit;font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.05em;background:none;border:0;padding:var(--s3) var(--s4);cursor:pointer;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-1px;transition:color var(--t) var(--ease)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.svc-wrap{display:grid;grid-template-columns:1fr 340px;gap:var(--s6);align-items:start}
+.svc{list-style:none}
+.svc li{border-bottom:1px solid var(--line)}
+.svc label{display:grid;grid-template-columns:var(--s5) 1fr auto auto;gap:var(--s3);align-items:center;padding:var(--s3) 0;cursor:pointer;transition:background var(--t) var(--ease)}
+@media (hover:hover){.svc label:hover{background:var(--white)}}
+.svc input{appearance:none;width:18px;height:18px;border:1px solid var(--ink);display:grid;place-items:center;cursor:pointer}
+.svc input:checked{background:var(--ink)}
+.svc input:checked::after{content:"";width:8px;height:4px;border:solid var(--white);border-width:0 0 1.5px 1.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.svc .d{font-size:var(--fs-xs);color:var(--ink2);font-variant-numeric:tabular-nums}
+.svc .p{font-weight:500;font-variant-numeric:tabular-nums;min-width:88px;text-align:right;white-space:nowrap}
+.svc .p small{font-size:var(--fs-xs);font-weight:400;color:var(--ink2);margin-right:var(--s1)}
+.panel{position:sticky;top:calc(var(--bar) + var(--s5));background:var(--white);border:1px solid var(--line);padding:var(--s4)}
+.panel h3{font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:var(--s3)}
+.panel ul{list-style:none;margin-bottom:var(--s3)}
+.panel li{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.panel li span:last-child{white-space:nowrap}
+.panel .total{display:flex;justify-content:space-between;font-weight:500;margin:calc(-1 * var(--s2)) 0 var(--s4);font-variant-numeric:tabular-nums}
+.panel .empty{color:var(--ink2)}
+.panel .first{display:flex;gap:var(--s2);align-items:flex-start;margin-bottom:var(--s4);cursor:pointer}
+.panel .first input{margin-top:var(--s1);accent-color:var(--ink)}
+.panel .btn{width:100%}
+.panel .note{margin-top:var(--s3);font-size:var(--fs-xs);color:var(--ink2)}
+
+.works{background:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.grid figure{overflow:hidden}
+.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform var(--t) var(--ease)}
+@media (hover:hover){.grid figure:hover img{transform:scale(1.02)}}
+@media (prefers-reduced-motion:no-preference){.js .grid img{filter:blur(6px);transition:transform var(--t) var(--ease),filter var(--t-mid) var(--ease);transition-delay:0s,calc(var(--i,0) * var(--stagger))}.js .grid figure.in img{filter:none}}
+.grid figcaption{margin-top:var(--s3);border-top:1px solid var(--ink);font-size:var(--fs-xs);line-height:1.5}
+.grid figcaption b{display:block;padding:var(--s2) 0 var(--s1);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.grid dl{display:grid;grid-template-columns:auto 1fr;gap:0 var(--s3);font-variant-numeric:tabular-nums}
+.grid dt{color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.grid dd{text-align:right}
+
+.bio{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:center}
+.bio img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps{list-style:none;margin:var(--s5) 0 var(--s4);border-top:1px solid var(--ink)}
+.steps li{padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.steps h3{font-size:var(--fs-s);font-weight:500;text-transform:uppercase;letter-spacing:.02em;margin-bottom:var(--s1)}
+.steps p{color:var(--ink2)}
+
+.course{background:var(--ink);color:var(--stone);display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s7);align-items:end}
+.course .big{color:var(--white)}
+.course p{max-width:32em;margin:var(--s4) 0 var(--s5);color:var(--taupe)}
+.course .btn{background:var(--stone);color:var(--ink);border-color:var(--stone)}
+@media (hover:hover){.course .btn:hover{background:transparent;color:var(--stone)}}
+.course img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+.revs{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:var(--s5) var(--s7);border-top:1px solid var(--ink);padding-top:var(--s5)}
+.revs figure:first-child{grid-row:1/3}
+.revs figure:first-child blockquote{font-size:var(--fs-l);line-height:1.1;letter-spacing:-.01em}
+.revs figure+figure{border-bottom:1px solid var(--line);padding-bottom:var(--s5)}
+.revs blockquote{font-size:var(--fs-m);line-height:1.4}
+.revs cite{display:block;margin-top:var(--s3);font-style:normal;font-size:var(--fs-xs);color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+
+.visit{background:var(--taupe);display:grid;grid-template-columns:1fr 1fr;gap:var(--s7)}
+.visit .addr{font-size:var(--fs-l);line-height:1.05;font-weight:500;text-transform:uppercase;margin-bottom:var(--s4)}
+.visit img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-top:var(--s5)}
+.hours{list-style:none;border-top:1px solid var(--ink)}
+.hours li{display:flex;justify-content:space-between;padding:var(--s3) 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.hours li.today{font-weight:500}
+.hours li.today span:first-child::after{content:" · hoy";font-weight:400}
+.status{font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:var(--s3)}
+.visit .links{display:flex;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s4)}
+
+footer{padding:var(--s5) var(--pad);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:var(--fs-xs);color:var(--ink2)}
+footer a{text-decoration:none}
+
+.m-cta{display:none}
+
+@media (max-width:900px){
+  .revs{grid-template-columns:1fr}
+  .revs figure:first-child{grid-row:auto}
+  nav{display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-img{height:46svh}
+  .hero-txt{padding:var(--s5) var(--pad) var(--s6)}
+  .hero .proof{margin-top:var(--s5)}
+  .svc-wrap{grid-template-columns:1fr;gap:var(--s5)}
+  .panel{position:static}
+  .grid{grid-template-columns:1fr 1fr;gap:var(--s2)}
+  .grid figcaption{margin-top:var(--s2)}
+  .grid dl{display:block;color:var(--ink2)}
+  .grid dt{display:none}
+  .grid dd{display:inline;text-align:left}
+  .grid dd:nth-of-type(odd)::before{content:"";display:block}
+  .grid dd:nth-of-type(even)::before{content:" · "}
+  .bio,.course,.visit{grid-template-columns:1fr;gap:var(--s5)}
+  .bio img{order:-1}
+  .revs{grid-template-columns:1fr;gap:var(--s5)}
+  .svc label{grid-template-columns:var(--s4) 1fr auto;row-gap:2px}
+  .svc .d{grid-column:2;grid-row:2}
+  .svc .p{grid-row:1/3;grid-column:3;min-width:0}
+  .m-cta{display:flex;position:fixed;left:var(--s3);right:var(--s3);bottom:calc(var(--s3) + env(safe-area-inset-bottom));z-index:30;height:52px;padding-block:0;gap:var(--s3);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:opacity var(--t) var(--ease),transform var(--t) var(--ease),background var(--t) var(--ease)}
+  .m-cta:active{transform:scale(.98)}
+  .m-cta.off{opacity:0;transform:translateY(var(--s3));pointer-events:none}
+  .m-n{display:none;min-width:24px;height:24px;padding:0 var(--s1);place-items:center;background:var(--stone);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0}
+  .m-cta.has .m-n{display:grid}
+  .m-n.bump{animation:bump var(--t) var(--ease)}
+  body{padding-bottom:76px}
+}
+@media (max-width:420px){ .bar .btn{display:none} }
+@keyframes bump{from{transform:scale(1.25)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hero-img img{transform:none;filter:none}.m-cta:active{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="./"><img src="img/logo.webp" alt="" width="36" height="36"><span>Novacure</span></a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="#servicios">Servicios y precios</a></li>
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#bioseguridad">Bioseguridad</a></li>
+      <li><a href="cursos.html">Cursos</a></li>
+      <li><a href="#visita">Visita</a></li>
+    </ul></nav>
+    <a class="btn" href="#servicios">Pedir cita</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="hero-img"><img src="img/hero.webp" alt="Manos con manicura rusa almendra en tono nude" width="1600" height="1600" fetchpriority="high"></div>
+  <div class="hero-txt">
+        <div>
+      <h1 class="big">Manicura rusa</h1>
+      <p class="lead">Cutícula limpia y un esmaltado que aguanta de tres a cuatro semanas. Elmi lleva más de ocho años haciéndola, con el material esterilizado y abierto delante de ti.</p>
+      <a class="btn" id="heroCta" href="#servicios">Elegir servicio y pedir cita</a>
+      <div class="proof small">
+        <span><b>5,0</b> en Booksy · 354 reseñas</span>
+        <span>Parking fácil</span>
+        <span>Carrer de Malgrat 1, Arenys de Mar</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="head">
+    <h2 class="big">Manos, pies y mirada</h2>
+    <p class="muted">Marca lo que quieres y te dejamos el mensaje escrito para Elmi. Si es tu primera vez, ella hace una pequeña consulta antes de empezar.</p>
+  </div>
+  <div class="svc-wrap">
+    <div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <ul class="svc" id="svc"></ul>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite">
+      <h3>Tu cita</h3>
+      <ul id="picked"><li class="empty">Todavía no has marcado nada.</li></ul>
+      <p class="total" id="total" hidden></p>
+      <label class="first"><input type="checkbox" id="first"> Es mi primera visita a Novacure</label>
+      <a class="btn" id="send" href="https://wa.me/34694246247" target="_blank" rel="noopener">Escribir a Elmi por WhatsApp</a>
+      <p class="note">Se abre WhatsApp con el mensaje listo. Elmi te contesta con hora.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="works" id="trabajos">
+  <div class="head">
+    <h2 class="big">De cerca</h2>
+    <p class="muted">Trabajos de Elmi tal cual salen del estudio, sin filtros de catálogo.</p>
+  </div>
+  <div class="grid">
+    <figure><img src="img/g1.webp" alt="Francesa blanca con puntos burdeos, de cerca" loading="lazy" width="1100" height="1375"><figcaption><b>Francesa con puntos</b><dl><dt>Forma</dt><dd>cuadrada suave</dd><dt>Largo</dt><dd>corto</dd><dt>Servicio</dt><dd>rusa + semi</dd><dt>Tiempo</dt><dd>1 h</dd></dl></figcaption></figure>
+    <figure><img src="img/g2.webp" alt="Uña natural sin esmaltar tras la manicura rusa" loading="lazy" width="1100" height="1375"><figcaption><b>Uña natural</b><dl><dt>Forma</dt><dd>la tuya</dd><dt>Esmalte</dt><dd>sin esmaltar</dd><dt>Servicio</dt><dd>rusa sin esmaltado</dd><dt>Tiempo</dt><dd>30 min</dd></dl></figcaption></figure>
+    <figure><img src="img/g3.webp" alt="Uña almendra larga en tono lechoso, de cerca" loading="lazy" width="1100" height="1375"><figcaption><b>Lechoso</b><dl><dt>Forma</dt><dd>almendra</dd><dt>Largo</dt><dd>largo</dd><dt>Servicio</dt><dd>rusa + refuerzo</dd><dt>Tiempo</dt><dd>1 h 5 min</dd></dl></figcaption></figure>
+    <figure><img src="img/g4.webp" alt="Uñas cortas en nude rosado sobre tela clara" loading="lazy" width="1100" height="1375"><figcaption><b>Nude rosado</b><dl><dt>Forma</dt><dd>redonda</dd><dt>Largo</dt><dd>corto</dd><dt>Servicio</dt><dd>rusa + refuerzo</dd><dt>Tiempo</dt><dd>1 h</dd></dl></figcaption></figure>
+  </div>
+</section>
+
+<section id="bioseguridad">
+  <div class="bio">
+    <div>
+      <h2 class="big">El kit se abre delante de ti</h2>
+      <ol class="steps">
+        <li><div><h3>Desinfección</h3><p>Todo el instrumental entra en desinfectante nada más usarse.</p></div></li>
+        <li><div><h3>Limpieza</h3><p>Se limpia a fondo para quitar cualquier resto.</p></div></li>
+        <li><div><h3>Esterilización a 180 ºC</h3><p>Calor seco y bolsa cerrada, que se abre contigo delante.</p></div></li>
+      </ol>
+      <p class="muted">Guantes, mascarilla y una lima desechable para cada clienta. Materiales veganos, cruelty free y 9 free.</p>
+    </div>
+    <img src="img/proceso.webp" alt="Elmi trabajando la cutícula con guante negro" loading="lazy" width="955" height="1194">
+  </div>
+</section>
+
+<section class="course" id="cursos">
+  <div>
+    <h2 class="big">Aprende manicura rusa con Elmi</h2>
+    <p>Cursos para quien empieza de cero y de perfeccionamiento para quien ya trabaja con uñas. En el estudio de Arenys, con práctica real.</p>
+    <a class="btn" href="cursos.html">Ver cursos</a>
+  </div>
+  <img src="img/nude-manga.webp" alt="Manicura nude corta sobre manga negra" loading="lazy" width="877" height="1097">
+</section>
+
+<section id="opiniones">
+  <div class="head"><h2 class="big">5,0 en Booksy</h2><p class="muted">354 reseñas. Tres de ellas:</p></div>
+  <div class="revs">
+    <figure><blockquote>Siempre voy con un diseño en mente y acabo saliendo con algo todavía mejor.</blockquote><cite>Fátima Zohra</cite></figure>
+    <figure><blockquote>Desde la reserva hasta el resultado, todo impecable.</blockquote><cite>Maria Ángel</cite></figure>
+    <figure><blockquote>Cómo me ha cambiado la mirada. Elmi es una artista.</blockquote><cite>Helena · lifting de pestañas</cite></figure>
+  </div>
+</section>
+
+<section class="visit" id="visita">
+  <div>
+    <p class="addr">Carrer de Malgrat 1<br>Arenys de Mar</p>
+    <p>Local a pie de calle, 08350. Se aparca fácil en la zona.</p>
+    <div class="links">
+      <a class="link" href="https://www.google.com/maps/search/?api=1&query=Carrer%20de%20Malgrat%201%2C%2008350%20Arenys%20de%20Mar" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="link" href="tel:+34694246247">694 246 247</a>
+      <a class="link" href="https://www.instagram.com/novacure.nails/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <img src="img/estudio.webp" alt="Mesa de trabajo del estudio Novacure" loading="lazy" width="1084" height="723">
+  </div>
+  <div>
+    <p class="status" id="status"></p>
+    <ul class="hours" id="hours"></ul>
+    <p class="small" style="margin-top:var(--s4)">¿Prefieres la app? También tienes Novacure en <a href="https://booksy.com/es-es/10153_novacure-nail-studio_salon-de-unas_49065_arenys-de-mar" target="_blank" rel="noopener">Booksy</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Novacure Nail Studio &amp; Academy · Carrer de Malgrat 1, Arenys de Mar</span>
+  <span><a href="https://www.instagram.com/novacure.nails/">@novacure.nails</a> · <a href="https://www.instagram.com/novacure.academy/">@novacure.academy</a></span>
+</footer>
+
+<a class="btn m-cta off" id="mcta" href="#servicios"><span class="m-n" id="mn" aria-hidden="true"></span><span id="ml">Pedir cita</span></a>
+
+<script>
+document.documentElement.classList.add("js");
+const TEL="34694246247";
+const mcta=document.getElementById("mcta"),mn=document.getElementById("mn"),ml=document.getElementById("ml"),seen=new Set();
+function ctaState(){mcta.classList.toggle("off",!picked.size&&seen.size>0)}
+const enc=s=>encodeURIComponent(s).replace(/[()'!*]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase());
+const wa=m=>`https://wa.me/${TEL}?text=${enc(m)}`;
+
+const SERVICIOS={
+  "Manos":[
+    ["Manicura rusa + refuerzo y semipermanente","1 h",50,true],
+    ["Manicura rusa + refuerzo y semi, uñas largas","1 h 5 min",55,true],
+    ["Manicura semipermanente exprés","40 min",40],
+    ["Manicura rusa sin esmaltado","30 min",30]],
+  "Pies":[
+    ["Pedicura completa + semipermanente","1 h",55],
+    ["Pedicura solo dedos + semipermanente","50 min",50],
+    ["Pedicura completa sin esmaltado","50 min",45],
+    ["Retirada de semipermanente en pies","20 min",10]],
+  "Mirada":[
+    ["Lifting de pestañas + tinte","1 h",45],
+    ["Laminado de cejas","30 min",40],
+    ["Laminado + diseño y tinte de cejas","1 h",45],
+    ["Diseño + tinte de cejas","45 min",35],
+    ["Depilación y diseño de cejas","30 min",25]]
+};
+const picked=new Map(),durs={};
+Object.values(SERVICIOS).flat().forEach(([n,d])=>{const h=/(\d+) h/.exec(d),m=/(\d+) min/.exec(d);durs[n]=(h?+h[1]*60:0)+(m?+m[1]:0)});
+const fmtDur=t=>(t>=60?Math.floor(t/60)+" h":"")+(t%60?(t>=60?" ":"")+t%60+" min":"");
+const tabs=document.getElementById("tabs"),svc=document.getElementById("svc");
+function render(cat){
+  [...tabs.children].forEach(b=>b.setAttribute("aria-selected",b.dataset.c===cat));
+  svc.innerHTML=SERVICIOS[cat].map(([n,d,p,desde])=>`<li><label><input type="checkbox" value="${n}" ${picked.has(n)?"checked":""} data-p="${p}" data-desde="${desde?1:""}"><span class="n">${n}</span><span class="d">${d}</span><span class="p">${desde?"<small>desde</small>":""}${p} €</span></label></li>`).join("");
+}
+Object.keys(SERVICIOS).forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=c;b.dataset.c=c;b.onclick=()=>render(c);tabs.append(b)});
+render("Manos");
+const total=document.getElementById("total"),list=document.getElementById("picked"),send=document.getElementById("send"),first=document.getElementById("first");
+svc.addEventListener("change",e=>{const i=e.target;if(i.checked)picked.set(i.value,{t:(i.dataset.desde?"desde ":"")+i.dataset.p+" €",p:+i.dataset.p,desde:!!i.dataset.desde});else picked.delete(i.value);update()});
+first.addEventListener("change",update);update();
+function update(){
+  if(!picked.size){list.innerHTML='<li class="empty">Todavía no has marcado nada.</li>';total.hidden=true;mcta.classList.remove("has");ml.textContent="Pedir cita";mcta.removeAttribute("aria-label");mcta.href="#servicios";mcta.removeAttribute("target");ctaState();send.href=wa("Hola Elmi, quiero pedir cita."+(first.checked?" Es mi primera visita.":"")+" Qué días tienes libres?");return}
+  list.innerHTML=[...picked].map(([n,o])=>`<li><span>${n}</span><span>${o.t}</span></li>`).join("");
+  const tot=[...picked.values()].reduce((a,o)=>a+o.p,0),any=[...picked.values()].some(o=>o.desde),dur=[...picked.keys()].reduce((a,n)=>a+durs[n],0);
+  total.hidden=false;total.innerHTML=`<span>Total ${any?"desde ":""}${tot} €</span><span class="muted">${fmtDur(dur)}</span>`;
+  let m=`Hola Elmi, quiero pedir cita para: ${[...picked.keys()].join(", ")}.`;
+  if(first.checked)m+=" Es mi primera visita.";
+  m+=" Qué días tienes libres?";
+  send.href=wa(m);
+  const n=picked.size;if(mn.textContent!==String(n)){mn.textContent=n;mn.classList.remove("bump");void mn.offsetWidth;mn.classList.add("bump")}
+  mcta.classList.add("has");ml.textContent="Enviar a Elmi por WhatsApp";mcta.setAttribute("aria-label",`Enviar ${n} ${n===1?"servicio":"servicios"} a Elmi por WhatsApp`);mcta.href=send.href;mcta.target="_blank";mcta.rel="noopener";ctaState();
+}
+
+const HORARIO=[["Domingo",null],["Lunes",null],["Martes","9:00","20:00"],["Miércoles","9:00","20:00"],["Jueves","9:00","20:00"],["Viernes","9:00","19:00"],["Sábado","9:00","15:00"]];
+const now=new Date(),d=now.getDay(),order=[1,2,3,4,5,6,0];
+document.getElementById("hours").innerHTML=order.map(i=>{const [n,a,b]=HORARIO[i];return `<li class="${i===d?"today":""}"><span>${n}</span><span>${a?a+" – "+b:"Cerrado"}</span></li>`}).join("");
+const toMin=s=>{const [h,m]=s.split(":").map(Number);return h*60+m},cur=now.getHours()*60+now.getMinutes(),[,ha,hb]=HORARIO[d];
+document.getElementById("status").textContent=ha&&cur>=toMin(ha)&&cur<toMin(hb)?`Abierto ahora · hasta las ${hb}`:"Ahora cerrado · escribe y Elmi te contesta";
+
+addEventListener("load",()=>document.body.classList.add("loaded"));
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));ctaState()});
+["heroCta","servicios","visita"].forEach(id=>io.observe(document.getElementById(id)));
+// "De cerca": cada foto entra desenfocada y enfoca, como una lupa
+const focusIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");focusIO.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".grid figure").forEach((f,i)=>{f.style.setProperty("--i",i);focusIO.observe(f)});
+</script>
+</body>
+</html>
