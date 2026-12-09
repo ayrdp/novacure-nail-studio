@@ -23,13 +23,13 @@
 <style>
 :root{
   --stone:#f3eee8; --taupe:#c8b8a9; --ink:#1d1916; --ink2:#554c45; --line:#d9d0c7; --rule:rgba(29,25,22,.18); --white:#fffdfb;
-  --fs-xs:13px; --fs-s:15px; --fs-m:19px; --fs-ml:clamp(24px,2.4vw,34px); --fs-l:clamp(28px,3.4vw,46px); --fs-xl:clamp(44px,5.6vw,80px);
+  --fs-xs:13px; --fs-s:15px; --fs-m:19px; --fs-ml:clamp(24px,2.4vw,34px); --fs-l:clamp(28px,3.4vw,46px); --fs-xl:clamp(44px,5.6vw,80px); --fs-xxl:clamp(120px,15vw,216px);
   --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:clamp(64px,7vw,96px);
   --pad:clamp(20px,4.4vw,64px); --bar:64px;
   --ease:cubic-bezier(.4,0,.2,1); --t:.2s; --t-mid:.5s; --t-slow:1.2s; --stagger:80ms;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
 body{font-family:"General Sans",system-ui,sans-serif;font-size:var(--fs-s);line-height:1.5;color:var(--ink);background:var(--stone);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -37,9 +37,9 @@ a{color:inherit}
 h2.big{text-transform:none;letter-spacing:-.03em;line-height:.98}
 .up{font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
 .muted{color:var(--ink2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:var(--fs-xs);line-height:1;font-weight:500;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:var(--s3) var(--s4);background:var(--ink);color:var(--white);border:1px solid var(--ink);cursor:pointer;transition:background var(--t) var(--ease),color var(--t) var(--ease)}
-@media (hover:hover){.btn:hover{background:transparent;color:var(--ink)}}
-.btn:active{background:var(--ink2);border-color:var(--ink2);color:var(--white)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:var(--fs-xs);line-height:1;font-weight:500;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:var(--s3) var(--s4);background:var(--ink);color:var(--white);border:1px solid var(--ink);cursor:pointer;transition:background var(--t) var(--ease),color var(--t) var(--ease),transform var(--t) var(--ease)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:transparent;color:var(--ink)}}
+.btn:active{background:var(--ink2);border-color:var(--ink2);color:var(--white);transform:scale(.97)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 header{position:sticky;top:0;z-index:20;background:var(--stone);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding:0 var(--pad)}
@@ -55,7 +55,7 @@ section{padding:var(--s7) var(--pad)}
 .sec-title{margin-bottom:var(--s5)}
 .levels{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
 .level{display:block;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:var(--s5) var(--s5) var(--s5) 0;cursor:pointer;transition:background var(--t) var(--ease)}
-@media (hover:hover){.level:hover{background:var(--white)}}
+@media (hover:hover) and (pointer:fine){.level:hover{background:var(--white)}}
 .level + .level{padding-left:var(--s5);border-left:1px solid var(--line)}
 .level h3{font-size:var(--fs-ml);line-height:1.05;font-weight:500;text-transform:uppercase;margin-bottom:var(--s3)}
 .level h3 small{display:block;font-size:var(--fs-xs);font-weight:400;letter-spacing:.05em;color:var(--ink2);margin-top:var(--s2)}

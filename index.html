@@ -23,13 +23,13 @@
 <style>
 :root{
   --stone:#f3eee8; --taupe:#c8b8a9; --ink:#1d1916; --ink2:#554c45; --line:#d9d0c7; --rule:rgba(29,25,22,.18); --white:#fffdfb;
-  --fs-xs:13px; --fs-s:15px; --fs-m:19px; --fs-ml:clamp(24px,2.4vw,34px); --fs-l:clamp(28px,3.4vw,46px); --fs-xl:clamp(44px,5.6vw,80px);
+  --fs-xs:13px; --fs-s:15px; --fs-m:19px; --fs-ml:clamp(24px,2.4vw,34px); --fs-l:clamp(28px,3.4vw,46px); --fs-xl:clamp(44px,5.6vw,80px); --fs-xxl:clamp(120px,15vw,216px);
   --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:clamp(64px,7vw,96px);
   --pad:clamp(20px,4.4vw,64px); --bar:64px;
   --ease:cubic-bezier(.4,0,.2,1); --t:.2s; --t-mid:.5s; --t-slow:1.2s; --stagger:80ms;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
 body{font-family:"General Sans",system-ui,sans-serif;font-size:var(--fs-s);line-height:1.5;color:var(--ink);background:var(--stone);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -38,9 +38,9 @@ a{color:inherit}
 h2.big{text-transform:none;letter-spacing:-.03em;line-height:.98}
 .small{font-size:var(--fs-xs)}
 .muted{color:var(--ink2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-size:var(--fs-xs);line-height:1;font-weight:500;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:var(--s3) var(--s4);background:var(--ink);color:var(--white);border:1px solid var(--ink);transition:background var(--t) var(--ease),color var(--t) var(--ease)}
-@media (hover:hover){.btn:hover{background:transparent;color:var(--ink)}}
-.btn:active{background:var(--ink2);border-color:var(--ink2);color:var(--white)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-size:var(--fs-xs);line-height:1;font-weight:500;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:var(--s3) var(--s4);background:var(--ink);color:var(--white);border:1px solid var(--ink);transition:background var(--t) var(--ease),color var(--t) var(--ease),transform var(--t) var(--ease)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:transparent;color:var(--ink)}}
+.btn:active{background:var(--ink2);border-color:var(--ink2);color:var(--white);transform:scale(.97)}
 .link{font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity var(--t) var(--ease)}
 .link:hover{opacity:.55}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -70,15 +70,17 @@ section{padding:var(--s7) var(--pad)}
 .head p{max-width:30em}
 
 .tabs{display:flex;border-bottom:1px solid var(--ink)}
-.tabs button{font:inherit;font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.05em;background:none;border:0;padding:var(--s3) var(--s4);cursor:pointer;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-1px;transition:color var(--t) var(--ease)}
+.tabs button{font:inherit;font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.05em;background:none;border:0;padding:var(--s3) var(--s4);cursor:pointer;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-1px;transition:color var(--t) var(--ease),border-color var(--t) var(--ease)}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 .svc-wrap{display:grid;grid-template-columns:1fr 340px;gap:var(--s6);align-items:start}
 .svc{list-style:none}
 .svc li{border-bottom:1px solid var(--line)}
 .svc label{display:grid;grid-template-columns:var(--s5) 1fr auto auto;gap:var(--s3);align-items:center;padding:var(--s3) 0;cursor:pointer;transition:background var(--t) var(--ease)}
-@media (hover:hover){.svc label:hover{background:var(--white)}}
+@media (hover:hover) and (pointer:fine){.svc label:hover{background:var(--white)}}
 .svc input{appearance:none;width:18px;height:18px;border:1px solid var(--ink);display:grid;place-items:center;cursor:pointer}
+.svc input{transition:transform var(--t) var(--ease)}
+.svc input:active{transform:scale(.92)}
 .svc input:checked{background:var(--ink)}
 .svc input:checked::after{content:"";width:8px;height:4px;border:solid var(--white);border-width:0 0 1.5px 1.5px;transform:rotate(-45deg) translate(1px,-1px)}
 .svc .d{font-size:var(--fs-xs);color:var(--ink2);font-variant-numeric:tabular-nums}
@@ -96,30 +98,39 @@ section{padding:var(--s7) var(--pad)}
 .panel .btn{width:100%}
 .panel .note{margin-top:var(--s3);font-size:var(--fs-xs);color:var(--ink2)}
 
-.works{background:var(--white)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
-.grid figure{overflow:hidden}
-.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform var(--t) var(--ease)}
-@media (hover:hover){.grid figure:hover img{transform:scale(1.02)}}
-@media (prefers-reduced-motion:no-preference){.js .grid img{filter:blur(6px);transition:transform var(--t) var(--ease),filter var(--t-mid) var(--ease);transition-delay:0s,calc(var(--i,0) * var(--stagger))}.js .grid figure.in img{filter:none}}
-.grid figcaption{margin-top:var(--s3);border-top:1px solid var(--ink);font-size:var(--fs-xs);line-height:1.5}
-.grid figcaption b{display:block;padding:var(--s2) 0 var(--s1);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
-.grid dl{display:grid;grid-template-columns:auto 1fr;gap:0 var(--s3);font-variant-numeric:tabular-nums}
-.grid dt{color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
-.grid dd{text-align:right}
-
-.bio{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:center}
-.bio img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.steps{list-style:none;margin:var(--s5) 0 var(--s4);border-top:1px solid var(--ink)}
-.steps li{padding:var(--s3) 0;border-bottom:1px solid var(--line)}
-.steps h3{font-size:var(--fs-s);font-weight:500;text-transform:uppercase;letter-spacing:.02em;margin-bottom:var(--s1)}
-.steps p{color:var(--ink2)}
+.cita{background:var(--white)}
+.cita-wrap{display:grid;grid-template-columns:5fr 7fr;gap:var(--s7);align-items:start}
+.clock{position:sticky;top:calc(var(--bar) + var(--s5))}
+.clock-n{font-size:var(--fs-xxl);line-height:.82;font-weight:500;letter-spacing:-.045em;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:var(--s3)}
+.clock-n small{font-size:var(--fs-xs);font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.clock-t{margin-top:var(--s4);font-size:var(--fs-m);max-width:16em;min-height:3em}
+.clock-bar{margin-top:var(--s4);height:1px;background:var(--line)}
+.clock-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.clock-idx{list-style:none;margin-top:var(--s5)}
+.clock-idx a{display:grid;grid-template-columns:var(--s6) 1fr;padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:var(--fs-xs);text-decoration:none;color:var(--ink2);font-variant-numeric:tabular-nums;transition:color var(--t) var(--ease)}
+.clock-idx a span{transition:transform var(--t) var(--ease)}
+.clock-idx a[aria-current=step]{color:var(--ink);font-weight:500}
+.clock-idx a[aria-current=step] span{transform:translateX(var(--s2))}
+@media (hover:hover) and (pointer:fine){.clock-idx a:hover{color:var(--ink)}}
+.timeline{list-style:none;border-top:1px solid var(--ink)}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:end;padding:var(--s5) 0 var(--s6);border-bottom:1px solid var(--line)}
+.step img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.step-txt{grid-template-columns:1fr}
+.step-txt .step-body{max-width:50%;margin-left:auto}
+.step h3{font-size:var(--fs-l);line-height:1.05;font-weight:500;letter-spacing:-.02em;margin-bottom:var(--s3)}
+.step .m{display:block;font-size:var(--fs-xs);font-weight:500;letter-spacing:.05em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ink2);margin-bottom:var(--s2)}
+.step p{color:var(--ink2);max-width:26em}
+.step dl{display:grid;grid-template-columns:auto 1fr;gap:0 var(--s3);margin-top:var(--s4);border-top:1px solid var(--ink);padding-top:var(--s2);font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+.step dt{color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.step dd{text-align:right}
+.step .link{display:inline-block;margin-top:var(--s4)}
+@media (prefers-reduced-motion:no-preference){.js .step img{filter:blur(6px);transition:filter var(--t-mid) var(--ease)}.js .step.in img{filter:none}}
 
 .course{background:var(--ink);color:var(--stone);display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s7);align-items:end}
 .course .big{color:var(--white)}
 .course p{max-width:32em;margin:var(--s4) 0 var(--s5);color:var(--taupe)}
 .course .btn{background:var(--stone);color:var(--ink);border-color:var(--stone)}
-@media (hover:hover){.course .btn:hover{background:transparent;color:var(--stone)}}
+@media (hover:hover) and (pointer:fine){.course .btn:hover{background:transparent;color:var(--stone)}}
 .course img{width:100%;aspect-ratio:4/5;object-fit:cover}
 
 .revs{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:var(--s5) var(--s7);border-top:1px solid var(--ink);padding-top:var(--s5)}
@@ -154,15 +165,16 @@ footer a{text-decoration:none}
   .hero .proof{margin-top:var(--s5)}
   .svc-wrap{grid-template-columns:1fr;gap:var(--s5)}
   .panel{position:static}
-  .grid{grid-template-columns:1fr 1fr;gap:var(--s2)}
-  .grid figcaption{margin-top:var(--s2)}
-  .grid dl{display:block;color:var(--ink2)}
-  .grid dt{display:none}
-  .grid dd{display:inline;text-align:left}
-  .grid dd:nth-of-type(odd)::before{content:"";display:block}
-  .grid dd:nth-of-type(even)::before{content:" · "}
-  .bio,.course,.visit{grid-template-columns:1fr;gap:var(--s5)}
-  .bio img{order:-1}
+  .course,.visit{grid-template-columns:1fr;gap:var(--s5)}
+  .cita-wrap{grid-template-columns:1fr;gap:0}
+  .clock{top:var(--bar);z-index:10;margin:0 calc(-1 * var(--pad));padding:var(--s2) var(--pad);background:var(--white);display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:var(--s3)}
+  .clock-n{font-size:var(--fs-l);gap:var(--s1)}
+  .clock-t{margin:0;font-size:var(--fs-s);min-height:0}
+  .clock-bar{grid-column:1/-1;margin-top:var(--s2)}
+  .clock-idx{display:none}
+  .step{grid-template-columns:1fr;gap:var(--s4)}
+  .step img{aspect-ratio:4/3}
+  .step-txt .step-body{max-width:none}
   .revs{grid-template-columns:1fr;gap:var(--s5)}
   .svc label{grid-template-columns:var(--s4) 1fr auto;row-gap:2px}
   .svc .d{grid-column:2;grid-row:2}
@@ -185,9 +197,8 @@ footer a{text-decoration:none}
   <div class="bar">
     <a class="brand" href="./"><img src="img/logo.webp" alt="" width="36" height="36"><span>Novacure</span></a>
     <nav aria-label="Principal"><ul>
+      <li><a href="#cita">La cita</a></li>
       <li><a href="#servicios">Servicios y precios</a></li>
-      <li><a href="#trabajos">Trabajos</a></li>
-      <li><a href="#bioseguridad">Bioseguridad</a></li>
       <li><a href="cursos.html">Cursos</a></li>
       <li><a href="#visita">Visita</a></li>
     </ul></nav>
@@ -212,6 +223,41 @@ footer a{text-decoration:none}
   </div>
 </div>
 
+<section class="cita" id="cita">
+  <div class="head">
+    <h2 class="big">60 minutos con Elmi</h2>
+    <p class="muted">Lo que pasa en una manicura rusa con refuerzo y semipermanente, que en Booksy dura una hora. Los minutos son aproximados.</p>
+  </div>
+  <div class="cita-wrap">
+    <div class="clock">
+      <p class="clock-n" aria-hidden="true"><span id="clockN">00</span><small>min</small></p>
+      <p class="clock-t" id="clockT" aria-hidden="true">El kit se abre delante de ti</p>
+      <div class="clock-bar"><i id="clockBar"></i></div>
+      <ol class="clock-idx" id="clockIdx"></ol>
+    </div>
+    <ol class="timeline" id="timeline">
+      <li class="step" data-min="0">
+        <img src="img/proceso.webp" alt="Manos con manicura nude sobre un guante negro de nitrilo" loading="lazy" width="955" height="1194"><div class="step-body"><h3><span class="m">min 00</span>El kit se abre delante de ti</h3><p>La bolsa sale de esterilizarse a 180 ºC y se abre contigo delante. Guantes, mascarilla y una lima nueva solo para ti.</p><dl><dt>Esterilizado</dt><dd>calor seco, 180 ºC</dd><dt>Lima</dt><dd>desechable</dd><dt>Materiales</dt><dd>veganos, 9 free</dd></dl></div>
+      </li>
+      <li class="step step-txt" data-min="5">
+        <div class="step-body"><h3><span class="m">min 05</span>Consulta</h3><p>Si es tu primera vez, Elmi mira tus uñas antes de tocarlas y te pregunta cómo las quieres: forma, largo y color.</p><dl><dt>Forma</dt><dd>almendra, cuadrada o redonda</dd><dt>Largo</dt><dd>el tuyo o con refuerzo</dd></dl></div>
+      </li>
+      <li class="step" data-min="15">
+        <img src="img/g2.webp" alt="Uña natural con la cutícula limpia, sin esmaltar" loading="lazy" width="1100" height="1375"><div class="step-body"><h3><span class="m">min 15</span>Cutícula</h3><p>Se trabaja en seco, con fresa y tijera, sin cortes. Es lo que hace que el color nazca pegado a la piel.</p><dl><dt>Técnica</dt><dd>en seco</dd><dt>Herramienta</dt><dd>fresa y tijera</dd></dl></div>
+      </li>
+      <li class="step" data-min="35">
+        <img src="img/g3.webp" alt="Uña almendra larga en tono lechoso, de cerca" loading="lazy" width="1100" height="1375"><div class="step-body"><h3><span class="m">min 35</span>Refuerzo y nivelado</h3><p>Una base que nivela la uña y la hace más fuerte, para que el esmalte no se levante ni se rompa en el borde.</p><dl><dt>Forma</dt><dd>almendra</dd><dt>Largo</dt><dd>largo</dd></dl></div>
+      </li>
+      <li class="step" data-min="50">
+        <img src="img/g1.webp" alt="Francesa blanca con puntos burdeos, de cerca" loading="lazy" width="1100" height="1375"><div class="step-body"><h3><span class="m">min 50</span>Esmaltado</h3><p>Semipermanente pegado a la cutícula, en el tono que elijas: nude, lechoso o francesa.</p><dl><dt>Acabado</dt><dd>francesa con puntos</dd><dt>Lámpara</dt><dd>secado al momento</dd></dl></div>
+      </li>
+      <li class="step" data-min="60">
+        <img src="img/g4.webp" alt="Uñas cortas en nude rosado sobre tela clara" loading="lazy" width="1100" height="1375"><div class="step-body"><h3><span class="m">min 60</span>Sales así</h3><p>Y te dura de tres a cuatro semanas. Para la siguiente, marca abajo lo que quieres y Elmi te contesta con hora.</p><dl><dt>Dura</dt><dd>3-4 semanas</dd><dt>En Booksy</dt><dd>1 h · desde 50 €</dd></dl><a class="link" href="#servicios">Elegir mi servicio</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <section id="servicios">
   <div class="head">
     <h2 class="big">Manos, pies y mirada</h2>
@@ -233,33 +279,7 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section class="works" id="trabajos">
-  <div class="head">
-    <h2 class="big">De cerca</h2>
-    <p class="muted">Trabajos de Elmi tal cual salen del estudio, sin filtros de catálogo.</p>
-  </div>
-  <div class="grid">
-    <figure><img src="img/g1.webp" alt="Francesa blanca con puntos burdeos, de cerca" loading="lazy" width="1100" height="1375"><figcaption><b>Francesa con puntos</b><dl><dt>Forma</dt><dd>cuadrada suave</dd><dt>Largo</dt><dd>corto</dd><dt>Servicio</dt><dd>rusa + semi</dd><dt>Tiempo</dt><dd>1 h</dd></dl></figcaption></figure>
-    <figure><img src="img/g2.webp" alt="Uña natural sin esmaltar tras la manicura rusa" loading="lazy" width="1100" height="1375"><figcaption><b>Uña natural</b><dl><dt>Forma</dt><dd>la tuya</dd><dt>Esmalte</dt><dd>sin esmaltar</dd><dt>Servicio</dt><dd>rusa sin esmaltado</dd><dt>Tiempo</dt><dd>30 min</dd></dl></figcaption></figure>
-    <figure><img src="img/g3.webp" alt="Uña almendra larga en tono lechoso, de cerca" loading="lazy" width="1100" height="1375"><figcaption><b>Lechoso</b><dl><dt>Forma</dt><dd>almendra</dd><dt>Largo</dt><dd>largo</dd><dt>Servicio</dt><dd>rusa + refuerzo</dd><dt>Tiempo</dt><dd>1 h 5 min</dd></dl></figcaption></figure>
-    <figure><img src="img/g4.webp" alt="Uñas cortas en nude rosado sobre tela clara" loading="lazy" width="1100" height="1375"><figcaption><b>Nude rosado</b><dl><dt>Forma</dt><dd>redonda</dd><dt>Largo</dt><dd>corto</dd><dt>Servicio</dt><dd>rusa + refuerzo</dd><dt>Tiempo</dt><dd>1 h</dd></dl></figcaption></figure>
-  </div>
-</section>
 
-<section id="bioseguridad">
-  <div class="bio">
-    <div>
-      <h2 class="big">El kit se abre delante de ti</h2>
-      <ol class="steps">
-        <li><div><h3>Desinfección</h3><p>Todo el instrumental entra en desinfectante nada más usarse.</p></div></li>
-        <li><div><h3>Limpieza</h3><p>Se limpia a fondo para quitar cualquier resto.</p></div></li>
-        <li><div><h3>Esterilización a 180 ºC</h3><p>Calor seco y bolsa cerrada, que se abre contigo delante.</p></div></li>
-      </ol>
-      <p class="muted">Guantes, mascarilla y una lima desechable para cada clienta. Materiales veganos, cruelty free y 9 free.</p>
-    </div>
-    <img src="img/proceso.webp" alt="Elmi trabajando la cutícula con guante negro" loading="lazy" width="955" height="1194">
-  </div>
-</section>
 
 <section class="course" id="cursos">
   <div>
@@ -366,9 +386,26 @@ document.getElementById("status").textContent=ha&&cur>=toMin(ha)&&cur<toMin(hb)?
 addEventListener("load",()=>document.body.classList.add("loaded"));
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));ctaState()});
 ["heroCta","servicios","visita"].forEach(id=>io.observe(document.getElementById(id)));
-// "De cerca": cada foto entra desenfocada y enfoca, como una lupa
+// "60 minutos": el contador avanza con el scroll entre los minutos de cada paso
+const steps=[...document.querySelectorAll(".step")],clockN=document.getElementById("clockN"),clockT=document.getElementById("clockT"),clockBar=document.getElementById("clockBar");
+let lastMin=-1,lastStep=null,ticking=false;
+const idxList=document.getElementById("clockIdx");
+steps.forEach((s,k)=>{s.id="min-"+s.dataset.min;const li=document.createElement("li");li.innerHTML=`<a href="#min-${s.dataset.min}"><span>${s.dataset.min.padStart(2,"0")}</span><span>${s.querySelector("h3").lastChild.textContent}</span></a>`;idxList.append(li)});
+const idx=[...idxList.querySelectorAll("a")];
+function clock(){
+  ticking=false;
+  const y=innerHeight*(innerWidth<900?.4:.55);let i=0;
+  steps.forEach((s,k)=>{if(s.getBoundingClientRect().top<y)i=k});
+  const cur=steps[i],nxt=steps[i+1],m0=+cur.dataset.min;
+  let m=m0;
+  if(nxt){const a=cur.getBoundingClientRect().top,b=nxt.getBoundingClientRect().top;const p=Math.min(1,Math.max(0,(y-a)/(b-a)));m=Math.round(m0+(+nxt.dataset.min-m0)*p)}
+  if(m!==lastMin){clockN.textContent=String(m).padStart(2,"0");clockBar.style.transform=`scaleX(${m/60})`;lastMin=m}
+  if(cur!==lastStep){clockT.textContent=cur.querySelector("h3").lastChild.textContent;idx.forEach((a,k)=>k===i?a.setAttribute("aria-current","step"):a.removeAttribute("aria-current"));lastStep=cur}
+}
+addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(clock)}},{passive:true});
+addEventListener("resize",clock);clock();
 const focusIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");focusIO.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll(".grid figure").forEach((f,i)=>{f.style.setProperty("--i",i);focusIO.observe(f)});
+steps.forEach(s=>focusIO.observe(s));
 </script>
 </body>
 </html>
