@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novacure Nail Studio · Manicura rusa en Arenys de Mar</title>
-<meta name="description" content="Manicura rusa, pedicura, cejas y pestañas en Arenys de Mar. Material esterilizado delante de ti, 5,0 en Booksy. Pide cita por WhatsApp.">
+<meta name="description" content="Manicura rusa, pedicura, cejas y pestañas en Arenys de Mar. Material esterilizado delante de ti, 5,0 en Booksy. Reserva tu cita en Booksy.">
 <meta property="og:title" content="Novacure Nail Studio · Manicura rusa en Arenys de Mar">
-<meta property="og:description" content="Manicura rusa, pedicura, cejas y pestañas. Pide cita por WhatsApp.">
+<meta property="og:description" content="Manicura rusa, pedicura, cejas y pestañas. Reserva tu cita en Booksy.">
 <meta property="og:image" content="https://ayrdp.github.io/novacure-nail-studio/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -93,10 +93,8 @@ section{padding:var(--s7) var(--pad)}
 .panel li span:last-child{white-space:nowrap}
 .panel .total{display:flex;justify-content:space-between;font-weight:500;margin:calc(-1 * var(--s2)) 0 var(--s4);font-variant-numeric:tabular-nums}
 .panel .empty{color:var(--ink2)}
-.panel .first{display:flex;gap:var(--s2);align-items:flex-start;margin-bottom:var(--s4);cursor:pointer}
-.panel .first input{margin-top:var(--s1);accent-color:var(--ink)}
 .panel .btn{width:100%}
-.panel .note{margin-top:var(--s3);font-size:var(--fs-xs);color:var(--ink2)}
+.panel .note{margin-top:var(--s3);font-size:var(--fs-xs);color:var(--ink2);text-wrap:pretty}
 
 .cita{background:var(--white)}
 .cita-wrap{display:grid;grid-template-columns:5fr 7fr;gap:var(--s7);align-items:start}
@@ -129,6 +127,8 @@ section{padding:var(--s7) var(--pad)}
 .course{background:var(--ink);color:var(--stone);display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s7);align-items:end}
 .course .big{color:var(--white)}
 .course p{max-width:32em;margin:var(--s4) 0 var(--s5);color:var(--taupe)}
+.course-links{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.course .link{color:var(--stone)}
 .course .btn{background:var(--stone);color:var(--ink);border-color:var(--stone)}
 @media (hover:hover) and (pointer:fine){.course .btn:hover{background:transparent;color:var(--stone)}}
 .course img{width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -179,11 +179,13 @@ footer a{text-decoration:none}
   .svc label{grid-template-columns:var(--s4) 1fr auto;row-gap:2px}
   .svc .d{grid-column:2;grid-row:2}
   .svc .p{grid-row:1/3;grid-column:3;min-width:0}
-  .m-cta{display:flex;position:fixed;left:var(--s3);right:var(--s3);bottom:calc(var(--s3) + env(safe-area-inset-bottom));z-index:30;height:52px;padding-block:0;gap:var(--s3);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:opacity var(--t) var(--ease),transform var(--t) var(--ease),background var(--t) var(--ease)}
+  .m-cta{display:flex;position:fixed;left:var(--s3);right:var(--s3);bottom:calc(var(--s3) + env(safe-area-inset-bottom));z-index:30;height:52px;padding-block:0;gap:var(--s3);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;line-height:52px;transition:opacity var(--t) var(--ease),visibility var(--t),transform var(--t) var(--ease),background var(--t) var(--ease)}
   .m-cta:active{transform:scale(.98)}
-  .m-cta.off{opacity:0;transform:translateY(var(--s3));pointer-events:none}
-  .m-n{display:none;min-width:24px;height:24px;padding:0 var(--s1);place-items:center;background:var(--stone);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0}
+  .m-cta.off{opacity:0;visibility:hidden;transform:translateY(var(--s3));pointer-events:none}
+  .m-n{display:none;min-width:24px;height:24px;line-height:1;padding:0 var(--s1);place-items:center;background:var(--stone);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0}
   .m-cta.has .m-n{display:grid}
+  .m-cta.dark{background:var(--stone);color:var(--ink);border-color:var(--stone)}
+  .m-cta.dark .m-n{background:var(--ink);color:var(--stone)}
   .m-n.bump{animation:bump var(--t) var(--ease)}
   body{padding-bottom:76px}
 }
@@ -202,7 +204,7 @@ footer a{text-decoration:none}
       <li><a href="cursos.html">Cursos</a></li>
       <li><a href="#visita">Visita</a></li>
     </ul></nav>
-    <a class="btn" href="#servicios">Pedir cita</a>
+    <a class="btn" href="#servicios">Reservar</a>
   </div>
 </header>
 
@@ -213,7 +215,7 @@ footer a{text-decoration:none}
         <div>
       <h1 class="big">Manicura rusa</h1>
       <p class="lead">Cutícula limpia y un esmaltado que aguanta de tres a cuatro semanas. Elmi lleva más de ocho años haciéndola, con el material esterilizado y abierto delante de ti.</p>
-      <a class="btn" id="heroCta" href="#servicios">Elegir servicio y pedir cita</a>
+      <a class="btn" id="heroCta" href="#servicios">Elegir servicio y reservar</a>
       <div class="proof small">
         <span><b>5,0</b> en Booksy · 354 reseñas</span>
         <span>Parking fácil</span>
@@ -261,7 +263,7 @@ footer a{text-decoration:none}
 <section id="servicios">
   <div class="head">
     <h2 class="big">Manos, pies y mirada</h2>
-    <p class="muted">Marca lo que quieres y te dejamos el mensaje escrito para Elmi. Si es tu primera vez, ella hace una pequeña consulta antes de empezar.</p>
+    <p class="muted">Marca lo que quieres y ves el total y lo que dura. La hora la eliges en Booksy, donde está la agenda de Elmi.</p>
   </div>
   <div class="svc-wrap">
     <div>
@@ -272,9 +274,8 @@ footer a{text-decoration:none}
       <h3>Tu cita</h3>
       <ul id="picked"><li class="empty">Todavía no has marcado nada.</li></ul>
       <p class="total" id="total" hidden></p>
-      <label class="first"><input type="checkbox" id="first"> Es mi primera visita a Novacure</label>
-      <a class="btn" id="send" href="https://wa.me/34694246247" target="_blank" rel="noopener">Escribir a Elmi por WhatsApp</a>
-      <p class="note">Se abre WhatsApp con el mensaje listo. Elmi te contesta con hora.</p>
+      <a class="btn" id="send" href="https://booksy.com/es-es/10153_novacure-nail-studio_salon-de-unas_49065_arenys-de-mar" target="_blank" rel="noopener">Reservar en Booksy</a>
+      <p class="note">Reservas en Booksy, te llega el recordatorio de tu cita</p>
     </aside>
   </div>
 </section>
@@ -285,7 +286,10 @@ footer a{text-decoration:none}
   <div>
     <h2 class="big">Aprende manicura rusa con Elmi</h2>
     <p>Cursos para quien empieza de cero y de perfeccionamiento para quien ya trabaja con uñas. En el estudio de Arenys, con práctica real.</p>
-    <a class="btn" href="cursos.html">Ver cursos</a>
+    <div class="course-links">
+      <a class="btn" href="cursos.html">Ver cursos</a>
+      <a class="link" href="cursos.html#fechas">Fechas y plazas</a>
+    </div>
   </div>
   <img src="img/nude-manga.webp" alt="Manicura nude corta sobre manga negra" loading="lazy" width="877" height="1097">
 </section>
@@ -313,7 +317,6 @@ footer a{text-decoration:none}
   <div>
     <p class="status" id="status"></p>
     <ul class="hours" id="hours"></ul>
-    <p class="small" style="margin-top:var(--s4)">¿Prefieres la app? También tienes Novacure en <a href="https://booksy.com/es-es/10153_novacure-nail-studio_salon-de-unas_49065_arenys-de-mar" target="_blank" rel="noopener">Booksy</a>.</p>
   </div>
 </section>
 </main>
@@ -323,15 +326,16 @@ footer a{text-decoration:none}
   <span><a href="https://www.instagram.com/novacure.nails/">@novacure.nails</a> · <a href="https://www.instagram.com/novacure.academy/">@novacure.academy</a></span>
 </footer>
 
-<a class="btn m-cta off" id="mcta" href="#servicios"><span class="m-n" id="mn" aria-hidden="true"></span><span id="ml">Pedir cita</span></a>
+<a class="btn m-cta off" id="mcta" href="#servicios"><span class="m-n" id="mn" aria-hidden="true"></span><span id="ml">Reservar</span></a>
 
 <script>
 document.documentElement.classList.add("js");
 const TEL="34694246247";
 const mcta=document.getElementById("mcta"),mn=document.getElementById("mn"),ml=document.getElementById("ml"),seen=new Set();
-function ctaState(){mcta.classList.toggle("off",!picked.size&&seen.size>0)}
+const panelEl=document.getElementById("panel"),courseEl=document.getElementById("cursos");
+function ctaState(){mcta.classList.toggle("off",seen.has(panelEl)||(!picked.size&&[...seen].some(e=>e!==panelEl)))}
 const enc=s=>encodeURIComponent(s).replace(/[()'!*]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase());
-const wa=m=>`https://wa.me/${TEL}?text=${enc(m)}`;
+const wa=m=>`https://wa.me/${TEL}?text=${enc(m)}`,BOOKSY="https://booksy.com/es-es/10153_novacure-nail-studio_salon-de-unas_49065_arenys-de-mar";
 
 const SERVICIOS={
   "Manos":[
@@ -361,31 +365,30 @@ function render(cat){
 }
 Object.keys(SERVICIOS).forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=c;b.dataset.c=c;b.onclick=()=>render(c);tabs.append(b)});
 render("Manos");
-const total=document.getElementById("total"),list=document.getElementById("picked"),send=document.getElementById("send"),first=document.getElementById("first");
+const total=document.getElementById("total"),list=document.getElementById("picked");
 svc.addEventListener("change",e=>{const i=e.target;if(i.checked)picked.set(i.value,{t:(i.dataset.desde?"desde ":"")+i.dataset.p+" €",p:+i.dataset.p,desde:!!i.dataset.desde});else picked.delete(i.value);update()});
-first.addEventListener("change",update);update();
+update();
 function update(){
-  if(!picked.size){list.innerHTML='<li class="empty">Todavía no has marcado nada.</li>';total.hidden=true;mcta.classList.remove("has");ml.textContent="Pedir cita";mcta.removeAttribute("aria-label");mcta.href="#servicios";mcta.removeAttribute("target");ctaState();send.href=wa("Hola Elmi, quiero pedir cita."+(first.checked?" Es mi primera visita.":"")+" Qué días tienes libres?");return}
+  if(!picked.size){list.innerHTML='<li class="empty">Todavía no has marcado nada.</li>';total.hidden=true;mcta.classList.remove("has");ml.textContent="Reservar";mcta.removeAttribute("aria-label");mcta.href="#servicios";mcta.removeAttribute("target");ctaState();return}
   list.innerHTML=[...picked].map(([n,o])=>`<li><span>${n}</span><span>${o.t}</span></li>`).join("");
   const tot=[...picked.values()].reduce((a,o)=>a+o.p,0),any=[...picked.values()].some(o=>o.desde),dur=[...picked.keys()].reduce((a,n)=>a+durs[n],0);
   total.hidden=false;total.innerHTML=`<span>Total ${any?"desde ":""}${tot} €</span><span class="muted">${fmtDur(dur)}</span>`;
-  let m=`Hola Elmi, quiero pedir cita para: ${[...picked.keys()].join(", ")}.`;
-  if(first.checked)m+=" Es mi primera visita.";
-  m+=" Qué días tienes libres?";
-  send.href=wa(m);
   const n=picked.size;if(mn.textContent!==String(n)){mn.textContent=n;mn.classList.remove("bump");void mn.offsetWidth;mn.classList.add("bump")}
-  mcta.classList.add("has");ml.textContent="Enviar a Elmi por WhatsApp";mcta.setAttribute("aria-label",`Enviar ${n} ${n===1?"servicio":"servicios"} a Elmi por WhatsApp`);mcta.href=send.href;mcta.target="_blank";mcta.rel="noopener";ctaState();
+  mcta.classList.add("has");ml.textContent="Reservar en Booksy";mcta.setAttribute("aria-label",`Reservar ${n} ${n===1?"servicio":"servicios"} en Booksy`);mcta.href=BOOKSY;mcta.target="_blank";mcta.rel="noopener";ctaState();
 }
 
 const HORARIO=[["Domingo",null],["Lunes",null],["Martes","9:00","20:00"],["Miércoles","9:00","20:00"],["Jueves","9:00","20:00"],["Viernes","9:00","19:00"],["Sábado","9:00","15:00"]];
 const now=new Date(),d=now.getDay(),order=[1,2,3,4,5,6,0];
 document.getElementById("hours").innerHTML=order.map(i=>{const [n,a,b]=HORARIO[i];return `<li class="${i===d?"today":""}"><span>${n}</span><span>${a?a+" – "+b:"Cerrado"}</span></li>`}).join("");
 const toMin=s=>{const [h,m]=s.split(":").map(Number);return h*60+m},cur=now.getHours()*60+now.getMinutes(),[,ha,hb]=HORARIO[d];
-document.getElementById("status").textContent=ha&&cur>=toMin(ha)&&cur<toMin(hb)?`Abierto ahora · hasta las ${hb}`:"Ahora cerrado · escribe y Elmi te contesta";
+document.getElementById("status").textContent=ha&&cur>=toMin(ha)&&cur<toMin(hb)?`Abierto ahora · hasta las ${hb}`:"Ahora cerrado · en Booksy reservas a cualquier hora";
 
 addEventListener("load",()=>document.body.classList.add("loaded"));
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));ctaState()});
 ["heroCta","servicios","visita"].forEach(id=>io.observe(document.getElementById(id)));
+new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));ctaState()},{threshold:.5}).observe(panelEl);
+// botón fijo claro mientras pasa por encima de la sección oscura de cursos
+new IntersectionObserver(([e])=>mcta.classList.toggle("dark",e.isIntersecting),{rootMargin:"-88% 0px 0px 0px"}).observe(courseEl);
 // "60 minutos": el contador avanza con el scroll entre los minutos de cada paso
 const steps=[...document.querySelectorAll(".step")],clockN=document.getElementById("clockN"),clockT=document.getElementById("clockT"),clockBar=document.getElementById("clockBar");
 let lastMin=-1,lastStep=null,ticking=false;

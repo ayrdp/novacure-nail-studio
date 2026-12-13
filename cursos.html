@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cursos de manicura rusa en el Maresme · Novacure Academy</title>
-<meta name="description" content="Cursos de manicura rusa con Elmi en Arenys de Mar: desde cero o de perfeccionamiento. Grupos pequeños y práctica real. Pide información por WhatsApp.">
+<meta name="description" content="Cursos de manicura rusa con Elmi en Arenys de Mar: desde cero o de perfeccionamiento. Grupos pequeños y práctica real. Reserva tu plaza online.">
 <meta property="og:title" content="Cursos de manicura rusa · Novacure Academy">
-<meta property="og:description" content="Desde cero o de perfeccionamiento, en Arenys de Mar. Pide información por WhatsApp.">
+<meta property="og:description" content="Desde cero o de perfeccionamiento, en Arenys de Mar. Reserva tu plaza online.">
 <meta property="og:image" content="https://ayrdp.github.io/novacure-nail-studio/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -66,19 +66,62 @@ section{padding:var(--s7) var(--pad)}
 .level .pick i{width:16px;height:16px;border:1px solid var(--ink);border-radius:50%;display:inline-grid;place-items:center}
 .level[aria-pressed=true] .pick i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
 .dates{background:var(--white)}
+.dates-head{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s7);align-items:end;margin-bottom:var(--s6)}
+.dates-head p{max-width:30em}
 .dates-wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:start}
-.dl{list-style:none;border-top:1px solid var(--ink);margin-top:var(--s5)}
-.dl li{display:grid;grid-template-columns:1fr auto auto;gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.dl .none{display:block;color:var(--ink2)}
-.ask label{display:block;font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin:var(--s4) 0 var(--s2)}
-.ask label:first-child{margin-top:0}
-.ask input,.ask select{width:100%;font:inherit;padding:var(--s3);border:1px solid var(--line);background:var(--stone);color:var(--ink);border-radius:0}
-.ask .btn{width:100%;margin-top:var(--s4)}
-.ask .note{font-size:var(--fs-xs);color:var(--ink2);margin-top:var(--s3)}
+.dates h3{font-size:var(--fs-m);font-weight:500;line-height:1.2}
+.dates h3 span{color:var(--ink2);font-weight:400}
+.dl{list-style:none;border-top:1px solid var(--ink);margin-top:var(--s3)}
+.dl li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;transition:background var(--t) var(--ease)}
+.dl li.hi{background:var(--stone)}
+.dl .f b{font-weight:500}
+.dl .f small{font-size:var(--fs-xs);color:var(--ink2);margin-left:var(--s2)}
+.dl .q{font-size:var(--fs-xs);color:var(--ink2);white-space:nowrap}
+.dl .q.low{color:var(--ink);font-weight:500}
+.dl .btn{padding:var(--s2) var(--s3)}
+.dl .full{font-size:var(--fs-xs);color:var(--ink2);padding:var(--s2) var(--s3)}
+.dates-foot{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--line);font-size:var(--fs-xs);color:var(--ink2)}
+.dates-foot a{color:var(--ink);text-underline-offset:3px;transition:opacity var(--t) var(--ease)}
+@media (hover:hover) and (pointer:fine){.dates-foot a:hover{opacity:.55}}
+dialog.res{margin:auto;width:min(480px,calc(100% - 2 * var(--pad)));max-height:calc(100svh - 2 * var(--s4));border:1px solid var(--line);background:var(--white);color:var(--ink);padding:0;opacity:0;transform:translateY(var(--s3));transition:opacity var(--t-mid) var(--ease),transform var(--t-mid) var(--ease),overlay var(--t-mid) allow-discrete,display var(--t-mid) allow-discrete}
+dialog.res[open]{opacity:1;transform:none}
+@starting-style{dialog.res[open]{opacity:0;transform:translateY(var(--s3))}}
+dialog.res::backdrop{background:rgba(29,25,22,.4)}
+.res-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s4) var(--s4) var(--s3);border-bottom:1px solid var(--line)}
+.res-top h2{font-size:var(--fs-m);font-weight:500;line-height:1.2}
+.res-top p{font-size:var(--fs-xs);color:var(--ink2);margin-top:var(--s1)}
+.res-x{font:inherit;font-size:var(--fs-xs);background:none;border:0;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:var(--s1)}
+.steps{display:flex;gap:var(--s4);list-style:none;padding:var(--s3) var(--s4) 0;font-size:var(--fs-xs);color:var(--ink2);font-variant-numeric:tabular-nums}
+.steps li[aria-current=step]{color:var(--ink);font-weight:500}
+.res-body{padding:var(--s3) var(--s4) var(--s4)}
+.res-body [hidden]{display:none}
+.res label{display:block;font-size:var(--fs-xs);font-weight:500;margin:var(--s3) 0 var(--s1)}
+.res input,.res select{width:100%;font:inherit;padding:var(--s3);border:1px solid var(--line);background:var(--stone);color:var(--ink);border-radius:0;transition:border-color var(--t) var(--ease)}
+.res input:focus{border-color:var(--ink);outline:0}
+.res .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.res .btn{width:100%;margin-top:var(--s4)}
+.res .back2{display:block;margin:var(--s3) auto 0;font:inherit;font-size:var(--fs-xs);background:none;border:0;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sum{list-style:none;border-top:1px solid var(--ink)}
+.sum li{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sum li span:first-child{color:var(--ink2)}
+.sum li.tot{font-weight:500}
+.sum li.tot span:first-child{color:var(--ink)}
+.card{margin-top:var(--s4);padding:var(--s4);border:1px dashed var(--taupe);background:var(--stone)}
+.card b{font-weight:500}
+.card p{font-size:var(--fs-xs);color:var(--ink2);margin-top:var(--s1)}
+.done h3{font-size:var(--fs-l);font-weight:500;line-height:1;letter-spacing:-.02em;margin:var(--s3) 0 var(--s3)}
+.done p{color:var(--ink2);margin-bottom:var(--s4)}
 footer{padding:var(--s5) var(--pad);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:var(--fs-xs);color:var(--ink2);border-top:1px solid var(--line)}
 footer a{text-decoration:none}
 @media (max-width:900px){
-  .intro,.dates-wrap{grid-template-columns:1fr;gap:var(--s5)}
+  .intro,.dates-wrap,.dates-head{grid-template-columns:1fr;gap:var(--s5)}
+  .dates-head{margin-bottom:var(--s5)}
+  .dl li{grid-template-columns:1fr auto;row-gap:var(--s1)}
+  .dl .q{grid-column:1;grid-row:2}
+  .dl .btn,.dl .full{grid-column:2;grid-row:1/3}
+  .res .two{grid-template-columns:1fr;gap:0}
+  .res input,.res select{font-size:16px;padding:var(--s2) var(--s3);height:48px}
+  dialog.res{width:100%;max-width:none;margin:auto 0 0;max-height:92svh;border:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .intro img{order:2;aspect-ratio:4/3}
   .levels{grid-template-columns:1fr}
   .level,.level + .level{padding:var(--s5) 0;border-left:0}
@@ -98,7 +141,7 @@ footer a{text-decoration:none}
   <div>
     <h1 class="big">Cursos de manicura rusa</h1>
     <p class="lead">Soy Elmi. Te enseño a trabajar la cutícula sin errores y a cuidar la salud de la uña, con práctica real en el estudio de Arenys de Mar. Para principiantes y para quien ya trabaja con uñas y quiere perfeccionar.</p>
-    <a class="btn" href="#fechas" style="margin-top:var(--s5)">Pedir fechas y plazas</a>
+    <a class="btn" href="#fechas" style="margin-top:var(--s5)">Ver fechas y reservar</a>
   </div>
   <img src="img/proceso.webp" alt="Elmi trabajando la cutícula con guante negro" width="955" height="1194">
 </div>
@@ -122,21 +165,51 @@ footer a{text-decoration:none}
 </section>
 
 <section class="dates" id="fechas">
-  <div class="dates-wrap">
-    <div>
-      <h2 class="big">Fechas y plazas</h2>
-      <ul class="dl" id="dl"></ul>
-    </div>
-    <form class="ask" id="ask">
-            <label for="nombre">Tu nombre</label>
-      <input id="nombre" autocomplete="given-name" placeholder="Nombre">
-      <label for="nivel">Nivel</label>
-      <select id="nivel"><option>Empiezo de cero</option><option>Ya trabajo con uñas</option></select>
-      <button class="btn" type="submit">Escribir a Elmi por WhatsApp</button>
-      <p class="note">Se abre WhatsApp con el mensaje escrito. No se guarda ningún dato.</p>
-    </form>
+  <div class="dates-head">
+    <h2 class="big">Fechas y plazas</h2>
+    <p class="muted">Lunes, que el estudio está cerrado, de 10:00 a 18:00. Grupos de seis como mucho. Reservas la plaza con una señal de 50 € y el resto se paga el primer día.</p>
+  </div>
+  <div class="dates-wrap" id="dl"></div>
+  <div class="dates-foot">
+    <p>Fechas y plazas de muestra. Te llega cada inscripción por email, sin contestar por WhatsApp.</p>
+    <a id="duda" href="https://wa.me/34694246247" target="_blank" rel="noopener">Tengo una duda</a>
   </div>
 </section>
+
+<dialog class="res" id="res" aria-labelledby="resT">
+  <div class="res-top">
+    <div><h2 id="resT">Reservar plaza</h2><p id="resS"></p></div>
+    <button class="res-x" type="button" id="resX">Cerrar</button>
+  </div>
+  <ol class="steps" id="steps"><li data-s="1">1 · Tus datos</li><li data-s="2">2 · Señal</li><li data-s="3">3 · Listo</li></ol>
+  <div class="res-body">
+    <form id="s1" data-s="1">
+      <label for="rNombre">Nombre</label>
+      <input id="rNombre" name="nombre" autocomplete="name" required>
+      <div class="two">
+        <div><label for="rTel">Teléfono</label><input id="rTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <div><label for="rMail">Email</label><input id="rMail" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="two">
+        <div><label for="rNivel">Nivel</label><select id="rNivel"></select></div>
+        <div><label for="rFecha">Fecha</label><select id="rFecha"></select></div>
+      </div>
+      <button class="btn" type="submit">Seguir a la señal</button>
+    </form>
+    <div id="s2" data-s="2" hidden>
+      <ul class="sum" id="sum"></ul>
+      <div class="card"><b>Pago con tarjeta, se configura con tu cuenta</b><p>Pantalla de muestra: aquí no se cobra nada.</p></div>
+      <button class="btn" type="button" id="pay">Pagar 50 € de señal</button>
+      <button class="back2" type="button" id="back">Volver a tus datos</button>
+    </div>
+    <div id="s3" data-s="3" class="done" hidden>
+      <h3>Plaza reservada</h3>
+      <p>Te llega un email con los detalles.</p>
+      <ul class="sum" id="sum3"></ul>
+      <button class="btn" type="button" id="fin">Cerrar</button>
+    </div>
+  </div>
+</dialog>
 
 </main>
 <footer>
@@ -146,16 +219,36 @@ footer a{text-decoration:none}
 <script>
 const TEL="34694246247";
 const enc=s=>encodeURIComponent(s).replace(/[()'!*]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase());
-// Rellenar cuando Elmi pase fechas: ["sáb 17 ene", "Empiezo de cero", 2] = fecha, nivel, plazas libres
-const CURSOS_FECHAS=[];
-const dl=document.getElementById("dl");
-dl.innerHTML=CURSOS_FECHAS.length?CURSOS_FECHAS.map(([f,n,p])=>`<li><span>${f}</span><span class="muted">${n}</span><span>${p} ${p===1?"plaza":"plazas"}</span></li>`).join(""):'<li class="none">Escribe a Elmi y te dice la próxima fecha y las plazas que quedan.</li>';
-const nivel=document.getElementById("nivel");
-document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".level").forEach(x=>x.setAttribute("aria-pressed",x===b));nivel.value=b.dataset.l;document.getElementById("fechas").scrollIntoView()}));
-nivel.addEventListener("change",()=>document.querySelectorAll(".level").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===nivel.value)));
-document.getElementById("ask").addEventListener("submit",e=>{e.preventDefault();const n=document.getElementById("nombre").value.trim();
-  const m=`Hola Elmi${n?", soy "+n:""}. Me interesa el curso de manicura rusa, nivel: ${nivel.value}. Cuándo es el próximo grupo y cuántas plazas quedan?`;
-  window.open(`https://wa.me/${TEL}?text=${enc(m)}`,"_blank","noopener")});
+// ELMI: cambia aquí tus fechas y plazas. [fecha corta, fecha larga, plazas libres]; 0 = completo
+const CURSOS_FECHAS={
+  "Empiezo de cero":[["lun 11 ene","lunes 11 de enero",0],["lun 18 ene","lunes 18 de enero",2],["lun 15 feb","lunes 15 de febrero",5]],
+  "Ya trabajo con uñas":[["lun 25 ene","lunes 25 de enero",3],["lun 22 feb","lunes 22 de febrero",6]]
+};
+const SENAL=50,SUB={"Empiezo de cero":"principiantes","Ya trabajo con uñas":"perfeccionamiento"};
+const dl=document.getElementById("dl"),res=document.getElementById("res");
+const plazas=n=>n===1?"queda 1 plaza":`quedan ${n} plazas`;
+function drawDates(){
+  dl.innerHTML=Object.entries(CURSOS_FECHAS).map(([lv,fs])=>`<div><h3>${lv} <span>· ${SUB[lv]}</span></h3><ul class="dl">${fs.map(([c,l,n],i)=>`<li data-l="${lv}" data-i="${i}"><span class="f"><b>${c}</b> <small>10:00 – 18:00</small></span><span class="q${n&&n<=2?" low":""}">${n?plazas(n):"completo"}</span>${n?`<button class="btn" type="button" data-l="${lv}" data-i="${i}" aria-label="Reservar plaza, ${lv}, ${l}">Reservar plaza</button>`:'<span class="full">Lista de espera</span>'}</li>`).join("")}</ul></div>`).join("");
+}
+drawDates();
+const rNivel=document.getElementById("rNivel"),rFecha=document.getElementById("rFecha"),resS=document.getElementById("resS");
+rNivel.innerHTML=Object.keys(CURSOS_FECHAS).map(l=>`<option>${l}</option>`).join("");
+function fillFechas(i){rFecha.innerHTML=CURSOS_FECHAS[rNivel.value].map(([c,,n],k)=>n?`<option value="${k}">${c}</option>`:"").join("");if(i!=null)rFecha.value=i;subt()}
+const sel=()=>CURSOS_FECHAS[rNivel.value][+rFecha.value];
+function subt(){const f=sel();resS.textContent=f?`${rNivel.value} · ${f[1]}`:rNivel.value}
+rNivel.addEventListener("change",()=>fillFechas());rFecha.addEventListener("change",subt);
+function step(n){["s1","s2","s3"].forEach((id,k)=>document.getElementById(id).hidden=k+1!==n);document.querySelectorAll("#steps li").forEach(li=>+li.dataset.s===n?li.setAttribute("aria-current","step"):li.removeAttribute("aria-current"));const t=document.getElementById("s"+n).querySelector("input,button");if(t&&n>1)t.focus()}
+function summary(){const f=sel();return `<li><span>Curso</span><span>${rNivel.value}</span></li><li><span>Fecha</span><span>${f[1]}, 10:00</span></li><li><span>A nombre de</span><span>${document.getElementById("rNombre").value.trim()}</span></li><li class="tot"><span>Señal</span><span>${SENAL} €</span></li>`}
+dl.addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;rNivel.value=b.dataset.l;fillFechas(b.dataset.i);step(1);res.showModal();document.getElementById("rNombre").focus()});
+document.getElementById("s1").addEventListener("submit",e=>{e.preventDefault();document.getElementById("sum").innerHTML=summary();step(2)});
+document.getElementById("back").onclick=()=>step(1);
+document.getElementById("pay").onclick=()=>{const f=sel();f[2]--;document.getElementById("sum3").innerHTML=summary().replace("Señal","Señal pagada");step(3);drawDates();const li=dl.querySelector(`li[data-l="${rNivel.value}"][data-i="${rFecha.value}"]`);if(li)li.classList.add("hi")};
+const close=()=>res.close();document.getElementById("resX").onclick=close;document.getElementById("fin").onclick=close;
+res.addEventListener("click",e=>{if(e.target===res)close()});
+res.addEventListener("close",()=>{if(!document.getElementById("s3").hidden){document.getElementById("s1").reset();step(1)}});
+const nivelBtns=document.querySelectorAll(".level");
+nivelBtns.forEach(b=>b.addEventListener("click",()=>{nivelBtns.forEach(x=>x.setAttribute("aria-pressed",x===b));const h=[...dl.querySelectorAll("h3")].find(h=>h.textContent.startsWith(b.dataset.l));(h||document.getElementById("fechas")).scrollIntoView({block:"center"})}));
+document.getElementById("duda").href=`https://wa.me/${TEL}?text=${enc("Hola Elmi, tengo una duda sobre los cursos de manicura rusa.")}`;
 </script>
 </body>
 </html>
