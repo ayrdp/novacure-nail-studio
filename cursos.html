@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Cursos de manicura rusa en el Maresme · Novacure Academy</title>
 <meta name="description" content="Cursos de manicura rusa con Elmi en Arenys de Mar: desde cero o de perfeccionamiento. Grupos pequeños y práctica real. Reserva tu plaza online.">
 <meta property="og:title" content="Cursos de manicura rusa · Novacure Academy">
@@ -90,6 +91,9 @@ dialog.res::backdrop{background:rgba(29,25,22,.4)}
 .res-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s4) var(--s4) var(--s3);border-bottom:1px solid var(--line)}
 .res-top h2{font-size:var(--fs-m);font-weight:500;line-height:1.2}
 .res-top p{font-size:var(--fs-xs);color:var(--ink2);margin-top:var(--s1)}
+.demo{margin:var(--s3) var(--s4) 0;padding:var(--s2) var(--s3);background:var(--stone);border-left:2px solid var(--ink);font-size:var(--fs-xs);color:var(--ink2)}
+.demo a{color:var(--ink);text-underline-offset:3px}
+.res input[readonly]{color:var(--ink2)}
 .res-x{font:inherit;font-size:var(--fs-xs);background:none;border:0;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:var(--s1)}
 .steps{display:flex;gap:var(--s4);list-style:none;padding:var(--s3) var(--s4) 0;font-size:var(--fs-xs);color:var(--ink2);font-variant-numeric:tabular-nums}
 .steps li[aria-current=step]{color:var(--ink);font-weight:500}
@@ -181,14 +185,15 @@ footer a{text-decoration:none}
     <div><h2 id="resT">Reservar plaza</h2><p id="resS"></p></div>
     <button class="res-x" type="button" id="resX">Cerrar</button>
   </div>
+  <p class="demo">Esto es una demostración: no se reserva ni se cobra nada. Para reservar, <a id="demoWa" href="https://wa.me/34694246247" target="_blank" rel="noopener">escribe a Elmi</a>.</p>
   <ol class="steps" id="steps"><li data-s="1">1 · Tus datos</li><li data-s="2">2 · Señal</li><li data-s="3">3 · Listo</li></ol>
   <div class="res-body">
     <form id="s1" data-s="1">
       <label for="rNombre">Nombre</label>
-      <input id="rNombre" name="nombre" autocomplete="name" required>
+      <input id="rNombre" value="Laura Martín" readonly>
       <div class="two">
-        <div><label for="rTel">Teléfono</label><input id="rTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
-        <div><label for="rMail">Email</label><input id="rMail" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="rTel">Teléfono</label><input id="rTel" value="600 000 000" readonly></div>
+        <div><label for="rMail">Email</label><input id="rMail" value="laura@ejemplo.com" readonly></div>
       </div>
       <div class="two">
         <div><label for="rNivel">Nivel</label><select id="rNivel"></select></div>
@@ -203,8 +208,8 @@ footer a{text-decoration:none}
       <button class="back2" type="button" id="back">Volver a tus datos</button>
     </div>
     <div id="s3" data-s="3" class="done" hidden>
-      <h3>Plaza reservada</h3>
-      <p>Te llega un email con los detalles.</p>
+      <h3>Así lo vería tu alumna (demo)</h3>
+      <p>Plaza reservada, te llega un email con los detalles.</p>
       <ul class="sum" id="sum3"></ul>
       <button class="btn" type="button" id="fin">Cerrar</button>
     </div>
@@ -239,16 +244,17 @@ function subt(){const f=sel();resS.textContent=f?`${rNivel.value} · ${f[1]}`:rN
 rNivel.addEventListener("change",()=>fillFechas());rFecha.addEventListener("change",subt);
 function step(n){["s1","s2","s3"].forEach((id,k)=>document.getElementById(id).hidden=k+1!==n);document.querySelectorAll("#steps li").forEach(li=>+li.dataset.s===n?li.setAttribute("aria-current","step"):li.removeAttribute("aria-current"));const t=document.getElementById("s"+n).querySelector("input,button");if(t&&n>1)t.focus()}
 function summary(){const f=sel();return `<li><span>Curso</span><span>${rNivel.value}</span></li><li><span>Fecha</span><span>${f[1]}, 10:00</span></li><li><span>A nombre de</span><span>${document.getElementById("rNombre").value.trim()}</span></li><li class="tot"><span>Señal</span><span>${SENAL} €</span></li>`}
-dl.addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;rNivel.value=b.dataset.l;fillFechas(b.dataset.i);step(1);res.showModal();document.getElementById("rNombre").focus()});
+dl.addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;rNivel.value=b.dataset.l;fillFechas(b.dataset.i);step(1);res.showModal();document.querySelector("#s1 .btn").focus()});
 document.getElementById("s1").addEventListener("submit",e=>{e.preventDefault();document.getElementById("sum").innerHTML=summary();step(2)});
 document.getElementById("back").onclick=()=>step(1);
 document.getElementById("pay").onclick=()=>{const f=sel();f[2]--;document.getElementById("sum3").innerHTML=summary().replace("Señal","Señal pagada");step(3);drawDates();const li=dl.querySelector(`li[data-l="${rNivel.value}"][data-i="${rFecha.value}"]`);if(li)li.classList.add("hi")};
 const close=()=>res.close();document.getElementById("resX").onclick=close;document.getElementById("fin").onclick=close;
 res.addEventListener("click",e=>{if(e.target===res)close()});
-res.addEventListener("close",()=>{if(!document.getElementById("s3").hidden){document.getElementById("s1").reset();step(1)}});
+res.addEventListener("close",()=>{if(!document.getElementById("s3").hidden)step(1)});
 const nivelBtns=document.querySelectorAll(".level");
 nivelBtns.forEach(b=>b.addEventListener("click",()=>{nivelBtns.forEach(x=>x.setAttribute("aria-pressed",x===b));const h=[...dl.querySelectorAll("h3")].find(h=>h.textContent.startsWith(b.dataset.l));(h||document.getElementById("fechas")).scrollIntoView({block:"center"})}));
 document.getElementById("duda").href=`https://wa.me/${TEL}?text=${enc("Hola Elmi, tengo una duda sobre los cursos de manicura rusa.")}`;
+document.getElementById("demoWa").href=`https://wa.me/${TEL}?text=${enc("Hola Elmi, quiero reservar plaza en un curso de manicura rusa.")}`;
 </script>
 </body>
 </html>
